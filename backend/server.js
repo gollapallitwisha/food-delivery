@@ -24,7 +24,7 @@ app.use(helmet());
 
 // CORS configuration
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  origin: 'https://food-delivery-frontend-kmib.onrender.com' || 'http://localhost:3000',
   credentials: true
 }));
 
