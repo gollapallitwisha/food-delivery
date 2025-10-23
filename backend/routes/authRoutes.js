@@ -1,0 +1,35 @@
+const express = require('express');
+const {
+  register,
+  login,
+  logout,
+  getMe,
+  updateDetails,
+  updatePassword,
+  forgotPassword,
+  resetPassword
+} = require('../controllers/authController');
+const { protect } = require('../middleware/auth');
+const {
+  validateUserRegistration,
+  validateUserLogin,
+  validateUserUpdate
+} = require('../middleware/validation');
+
+const router = express.Router();
+
+// Public routes
+router.post('/register', validateUserRegistration, register);
+router.post('/login', validateUserLogin, login);
+router.post('/forgotpassword', forgotPassword);
+router.put('/resetpassword/:resettoken', resetPassword);
+
+// Protected routes
+router.get('/me', protect, getMe);
+router.put('/updatedetails', protect, validateUserUpdate, updateDetails);
+router.put('/updatepassword', protect, updatePassword);
+router.get('/logout', protect, logout);
+
+module.exports = router;
+
+
